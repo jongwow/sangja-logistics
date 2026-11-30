@@ -5,7 +5,7 @@
 | 입력 | `configs/economics/p0-unit-economics.yaml` (ASSUMPTION), `configs/profiles/p0-launch.yaml` |
 | 계산·검사 | `tests/economics/check_unit_economics.py` |
 | 실행일 | 2026-11-30 |
-| 기준 commit | `29a752a` 위의 미커밋 작업 (branch `session-2026-11-30`). 커밋 후 SHA로 갱신한다 |
+| 기준 commit | `be52c72` (branch `session-2026-11-30`. 실행 당시 작업 트리와 이 커밋의 트리가 같다) |
 | 환경 | macOS 26.6.2 arm64, uv 0.11.3, Python 3.13.5, PyYAML 6.0.4 |
 | 분류 | 입력 ASSUMPTION, 결과 ESTIMATE (산술) |
 
