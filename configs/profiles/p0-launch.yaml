@@ -1,0 +1,18 @@
+# Synthetic workload profile. ASSUMPTION — not an industry average, not a measurement.
+# Source: docs/plan/constitution.md §2.2 (2026-11-30)
+id: P0
+label: Launch
+classification: ASSUMPTION
+centers: 1
+daily_orders: 1000            # orders/day
+active_skus: 2000             # company-wide total
+clients: 10
+mean_lines_per_order: 2       # lines/order
+events_per_order_target: 30   # events/order, inbound etc. excluded. PROVISIONAL — no derivation yet; fixed by CH02 event catalog
+operating_hours: 12           # h/day
+burst_multiplier: 10          # instantaneous inflow vs operating-hour average
+# Values as stated in constitution §2.2 — cross-checked by tests/profiles/check_profiles.py
+stated:
+  daily_events_approx: 30000
+  avg_order_rate_per_s: 0.023
+  burst_order_rate_per_s: 0.23

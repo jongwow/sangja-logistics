@@ -1,0 +1,7 @@
+# ADR 목록
+
+양식: [`constitution.md`](../plan/constitution.md) §8.5. 발행한 결정은 수정하지 않고 새 ADR로 대체한다.
+
+| ADR | 제목 | 상태 | 회차 |
+|---|---|---|---|
+| [0001](0001-sla-promise-at-acceptance.md) | 출고 약속은 주문 수락 시점에 확정한다 | Accepted | CH01 |

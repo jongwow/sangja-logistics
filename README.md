@@ -10,7 +10,21 @@
 
 ## 현재 상태
 
-계획 수립 완료, 구현 착수 전. 각 회차의 구현과 증거는 `chapter-NN` tag로 고정됩니다. tag가 없는 기능은 아직 존재하지 않습니다.
+CH01(사업 정의·가정) 진행 중. 제품 코드는 아직 없습니다. 각 회차의 구현과 증거는 `chapter-NN` tag로 고정됩니다. tag가 없는 기능은 아직 존재하지 않습니다.
+
+| 문서 | 내용 |
+|---|---|
+| [`docs/domain/business.md`](docs/domain/business.md) | 사업 정의, 범위·non-goals, 성장 프로필, 주문 흐름, KPI, 요금·원가 구조 |
+| [`docs/architecture/context.md`](docs/architecture/context.md) | 시스템 컨텍스트, 피드백 루프, 목표 아키텍처, 단계별 도입 |
+| [`configs/profiles/`](configs/profiles/) | P0/P1/P2 가상 workload 프로필 |
+| [`configs/economics/`](configs/economics/) | P0 요금·원가 가정 (가상, KRW) |
+
+```bash
+# 프로필 단위·계산 일관성 검사 (uv 필요)
+uv run tests/profiles/check_profiles.py
+# P0 단위 경제성 계산
+uv run tests/economics/check_unit_economics.py
+```
 
 | 시즌 | 회차 | 주제 |
 |---|---|---|
