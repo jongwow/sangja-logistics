@@ -1,0 +1,17 @@
+# Synthetic workload profile. ASSUMPTION — not an industry average, not a measurement.
+# Source: docs/plan/constitution.md §2.2 (2026-11-30)
+id: P2
+label: Network
+classification: ASSUMPTION
+centers: 10
+daily_orders: 300000
+active_skus: 200000
+clients: 1000
+mean_lines_per_order: 2
+events_per_order_target: 33   # PROVISIONAL — no derivation yet; fixed by CH02 event catalog
+operating_hours: 20
+burst_multiplier: 10
+stated:
+  daily_events_approx: 10000000
+  avg_order_rate_per_s: 4.17
+  burst_order_rate_per_s: 41.7
