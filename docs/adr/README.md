@@ -5,3 +5,4 @@
 | ADR | 제목 | 상태 | 회차 |
 |---|---|---|---|
 | [0001](0001-sla-promise-at-acceptance.md) | 출고 약속은 주문 수락 시점에 확정한다 | Accepted | CH01 |
+| [0002](0002-kpi-definition-refinement.md) | 출고 KPI의 분자·분모·사유·grain을 확정한다 (ADR-0001 보완) | Accepted | CH01 |
