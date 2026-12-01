@@ -47,7 +47,7 @@
 ② 착수 → 활성 스프린트에 편성(밖이면 add — `jira-runtime.md` §착수 시 스프린트 편성) 후 `In Progress` 전이. 티켓 없으면 `/capture` 부터
 ③ 진행 중 발견 → 즉시 `/capture`. md 에 TODO 금지
 ④ 완료 → **`In Review` 전이** + 코멘트 **무엇을 왜 / 판단 근거 / 남은 것·막힌 것** (한 줄 금지. 미검증은 미검증이라고 쓴다)
-　　**`Done` 은 사람이 산출물을 읽은 뒤에만.** 에이전트가 대신 판단하지 않는다 — 나가는 조건은 `jira-runtime.md` §`In Review` 의 정의
+　　**`Done` 은 사람이 산출물을 읽은 뒤에만.** 에이전트가 대신 판단하지 않는다 — 나가는 조건은 `jira-runtime.md` §`In Review` 의 정의. 유일한 예외는 같은 문서 §증거만으로 Done 의 블록에 적힌 유형이다(훅이 다시 계산해 판정한다, `DEV-693`)
 ⑤ 세션 마무리 → 바뀐 상태가 Jira 에 반영됐는지 확인
 
 열린 티켓: `project = DEV AND labels = "proj:relay-logistics" AND statusCategory != Done ORDER BY priority DESC`
