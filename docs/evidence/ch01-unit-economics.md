@@ -4,7 +4,7 @@
 |---|---|
 | 입력 | `configs/economics/p0-unit-economics.yaml` (ASSUMPTION), `configs/profiles/p0-launch.yaml` |
 | 계산·검사 | `tests/economics/check_unit_economics.py` |
-| 실행일 | 2026-11-30 |
+| 실행일 | 2026-11-30 (수정 이력 3 반영 재실행 2026-12-01) |
 | 기준 commit | `be52c72` (branch `session-2026-11-30`. 실행 당시 작업 트리와 이 커밋의 트리가 같다) |
 | 환경 | macOS 26.6.2 arm64, uv 0.11.3, Python 3.13.5, PyYAML 6.0.4 |
 | 분류 | 입력 ASSUMPTION, 결과 ESTIMATE (산술) |
@@ -93,5 +93,5 @@ exit=1
 
 ## 검증하지 않은 것
 - 단가의 현실성. 국내 3PL 공개 단가표를 찾지 못했다
-- 민감도 분석 (반품률, 라인 수, 고정비를 바꿨을 때 손익분기가 어떻게 움직이는지)
+- 민감도는 가정 7개를 하나씩만 바꿨다. 여러 가정의 동시 변화와 라인 수·고정비 변화는 보지 않았다. 범위는 판단으로 정했으므로 순위가 범위에 의존한다
 - 가동률 75%와 물류 과실 10%의 현실성 (CH04 시뮬레이터, CH11 반품에서 다시 본다)
