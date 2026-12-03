@@ -106,7 +106,7 @@ flowchart LR
 
 > **ASSUMPTION — 연재용으로 지어낸 값이다.** 한국 기준, KRW, VAT 별도. 시장 가격이나 견적이 아니다. 정본은 [`configs/economics/p0-unit-economics.yaml`](../../configs/economics/p0-unit-economics.yaml)이고, 아래 계산값은 [`tests/economics/check_unit_economics.py`](../../tests/economics/check_unit_economics.py)의 출력이다.
 
-### 8.1 가정의 기준점 (공개 자료)
+### 8.1 가정의 기준점 (공개 자료 + 저자 가정)
 
 | 기준점 | 값 | 분류 | 출처 |
 |---|---|---|---|
@@ -115,7 +115,7 @@ flowchart LR
 | 소량 택배 단가 (월 100건, 5kg 이하) | 건당 2,800~3,500원 | **ASSUMPTION (저자 가정)** — 이 범위를 직접 뒷받침하는 원문을 찾지 못했다. 상한 참고: 우체국 창구 소포 ~5kg 4,500원 | references R12 |
 | 국내 3PL 요금 항목 | 입고료·보관료·출고료·추가 작업비. 보관을 CBM으로 받는 업체가 있다 (팔레트 기준도 있다) | PUBLIC_SOURCE (블로그) | references R07 |
 
-국내 3PL의 공개 원화 단가표는 찾지 못했다. 따라서 요금 단가는 위 기준점에서 거꾸로 맞춘 **창작값**이다.
+국내 3PL의 공개 원화 단가표는 찾지 못했다. 따라서 요금 단가는 위 기준점(소량 택배 단가는 저자 가정)에서 거꾸로 맞춘 **창작값**이다.
 
 ### 8.2 요금 (Relay → 고객사, 매출)
 
@@ -208,7 +208,7 @@ flowchart LR
 | CH01-C02 | 프로필 내부 단위·계산 일관성 | MEASURED_LOCAL | `docs/evidence/ch01-profile-consistency.md` | 2026-11-30 | 산술 검증만 한다. 현실성은 검증하지 않는다 |
 | CH01-C03 | 가상 SLA: 수락 시 약속 확정, 15:00 → 20:00 인계 | ASSUMPTION | 헌법 §2.7, ADR-0001 | 2026-11-30 | 실제 SLA 아님 |
 | CH01-C04 | 3PL 요금이 입고·보관·피킹/패킹·부자재·배송·반품으로 나뉜다 | PUBLIC_SOURCE | references R04–R07 | 2026-11-30 | 벤더 블로그. 구조 참고용이며 단가는 쓰지 않는다 |
-| CH01-C06 | P0 요금·원가 단가 (§8) | ASSUMPTION | `configs/economics/p0-unit-economics.yaml` | 2026-11-30 | 한국 공개 기준점에 맞춘 창작값. 시장 가격 아님 |
+| CH01-C06 | P0 요금·원가 단가 (§8) | ASSUMPTION | `configs/economics/p0-unit-economics.yaml` | 2026-11-30 | 한국 공개 기준점(최저임금·임대료)과 저자 가정(소량 택배 단가)에 맞춘 창작값. 시장 가격 아님 |
 | CH01-C07 | P0 손익분기 1,315건/일, 단일 가정 변화로는 흑자 전환 없음 | ESTIMATE | `docs/evidence/ch01-unit-economics.md` | 2026-12-01 | ASSUMPTION 입력의 산술 결과. 민감도는 §8.5의 단일 변수 범위만 봤다 (동시 변화 미분석) |
 | CH01-C05 | P2 부하를 단일 노드 DB가 감당한다 | NOT_RUN | — | — | CH03 이후 실측 전까지 주장하지 않는다 |
 | CH01-C08 | 반품 중 물류 과실 10%, 노동 가동률 75% | ASSUMPTION | `configs/economics/p0-unit-economics.yaml`, references R14·R15 | 2026-12-01 | 과실 비율 0.5%/주문은 벤더 자료의 업계 기준(>99%)과 권장 목표(>99.7%) 사이. 가동률 75%는 공개 근거 없음(R15 원문에 해당 수치 없음). 과실 비율은 CH11(반품), 가동률은 CH04 시뮬레이터로 다시 본다 |
