@@ -6,7 +6,7 @@
 
 | 항목 | 값 |
 |---|---|
-| 문서 상태 | v1.4 / 로드맵 재정리 반영, CH01 집필 중 (이력 §13.4) |
+| 문서 상태 | v1.5 / 성장 서사 반영, CH01 집필 중 (이력 §13.4) |
 | 기준일 | 2026-12-05 |
 | 프로젝트명 | Relay Logistics (가상 회사, 작업명) |
 | 연재 구성 | 6개 시즌, 29편 (CH14는 CH15에 합침, ADR-0003). 1차 완주 = 시즌 3 gate(CH18) |
@@ -522,14 +522,16 @@ limitations: [synthetic_workload, simplified_worker_behavior]
 
 # 6. 전체 연재 맵
 
+회차 순서는 회사의 성장 단계(P0 Launch, P1 Growth, P2 Network)를 따른다. 단계별 회사 상황과 터진 문제는 [growth-narrative.md](growth-narrative.md)에 있고, 글의 Hook은 거기서 시작한다 (ADR-0004).
+
 | 시즌 | 회차 | 핵심 결과물 | 종료 gate |
 |---|---|---|---|
-| 1. 물류회사를 설계하다 | 01~04 | 도메인 맵, 요구사항, 가상 창고, simulator | S00 fixture와 S01 workload 재생 가능 |
-| 2. 물류센터를 움직이는 시스템 | 05~11 | OMS/IMS/WMS/WES/TMS-lite/RMS | 실제 API를 통해 정상 주문 출고·반품, 오류 복구 |
-| 3. 물류 데이터 플랫폼을 구축하다 | 12~18 | event backbone, CDC, lakehouse, streaming, quality | source→mart 추적 및 replay/reconciliation |
-| 4. 데이터로 물류센터를 최적화하다 | 19~23 | picking, slotting, batching, feedback, forecasting | 동일 workload에서 baseline과 정책 비교 |
-| 5. 물류 네트워크를 설계하다 | 24~27 | allocation, placement, resilience, tracking | 다중 센터 및 장애 상황 통합 시나리오 |
-| 6. 데이터가 회사를 운영하다 | 28~30 | 원가, simulation, 전체 통합 | 재현 가능한 데모, 결과·한계 공개 |
+| 1. 물류회사를 설계하다 (P0) | 01~04 | 도메인 맵, 요구사항, 가상 창고, simulator | S00 fixture와 S01 workload 재생 가능 |
+| 2. 물류센터를 움직이는 시스템 (P0) | 05~11 | OMS/IMS/WMS/WES/TMS-lite/RMS | 실제 API를 통해 정상 주문 출고·반품, 오류 복구 |
+| 3. 물류 데이터 플랫폼을 구축하다 (P1) | 12~18 | event backbone, CDC, lakehouse, streaming, quality | source→mart 추적 및 replay/reconciliation |
+| 4. 데이터로 물류센터를 최적화하다 (P1) | 19~23 | picking, slotting, batching, feedback, forecasting | 동일 workload에서 baseline과 정책 비교 |
+| 5. 물류 네트워크를 설계하다 (P2) | 24~27 | allocation, placement, resilience, tracking | 다중 센터 및 장애 상황 통합 시나리오 |
+| 6. 데이터가 회사를 운영하다 (P2) | 28~30 | 원가, simulation, 전체 통합 | 재현 가능한 데모, 결과·한계 공개 |
 
 ## 6.1 의존성 맵
 
@@ -1115,6 +1117,7 @@ project = DEV AND labels = "proj:relay-logistics" ORDER BY created ASC
 | 1.2 | 2026-11-30 | §2.7 출고 약속을 수락 시점에 확정, Promise deferral rate 추가 (ADR-0001). §2.2 주문당 이벤트 목표를 잠정으로 표시 | 사후 판정으로 SLA 분모를 조작할 수 있는 경로 제거. 이벤트 30/33은 근거가 없어 CH02 이벤트 카탈로그에서 확정 (CH01 Codex 검토) |
 | 1.3 | 2026-12-02 | §2.7 KPI 정의 보완 (ADR-0002): Promise deferral 분자를 15:00 이전 수락으로 한정, 비영업일 분모 포함·사유 추가, 재고 부족을 고객사 미입고/Relay 재고 오차로 분리. On-time 취소 전부 제외·주문 단위(마지막 parcel)·KST 날짜 귀속. Inventory accuracy 버킷 = SKU × location | 분자·분모 대상 불일치와 재고 부족 귀책 왜곡 제거, 집계 grain 확정. 약속 시각 이후 취소 제외는 한계로 명시 (CH01 §10.4 검수, 저자 결정) |
 | 1.4 | 2026-12-05 | 로드맵 재정리 (ADR-0003): 목표 우선순위(완주 > 독자 > 학습·포트폴리오), 1차 완주 = 시즌 3 gate, CH14를 CH15에 합침(번호 유지, 29편), 일반 글/대표 글 구조(§9.1)와 평가 배점(§11.3), 글 한 편 세션 상한 3회 | CH01이 1주 넘게 걸려 완주 위험이 커짐. 시즌 4~6 목차는 시즌 3 이후 확정. 제안서: `docs/plan/roadmap-v2-proposal.md` |
+| 1.5 | 2026-12-05 | 성장 서사 (ADR-0004): 회차 번호·선행·순서는 유지하고, 시즌을 성장 단계(P0~P2)에 연결, 회차마다 회사 상황·터진 문제·푸는 기술을 `growth-narrative.md`에 정리 | 저자가 "기술 중심은 유지하되 회사가 성장하는 순서로 구축하고 문제를 푸는 연재"를 원함. 기술 주제 나열처럼 읽히는 문제 해소 |
 
 새 변경 사항은 이 표와 관련 ADR에 기록한다. 이미 발행한 글의 사실관계를 수정해야 한다면 정정 시각과 이유를 해당 글에도 표시한다.
 
