@@ -99,8 +99,8 @@ flowchart LR
 | Inventory accuracy | 실사 일치 버킷 / 실사 대상 버킷 (버킷 = SKU × location) | % | IMS | 수량 차이 지표를 함께 보고한다. lot은 lot 관리 상품을 도입할 때 다시 본다 (ADR-0002) |
 | Backlog | 미완료 작업·주문 수와 연령 | 건, 분 | WES + OMS | 작업 단계와 약속 시각별로 나눈다 |
 | Data freshness | 관측 시각 − 최신 반영 원천 이벤트 시각 | 초 | Data Platform | 이벤트 지연과 source lag를 나눈다 |
-| Cost per order | 범위 내 운영 비용 / 기간 주문 | KRW/주문 | Data Platform (CH28) | 분모와 비용 범위를 고정한다 |
-| Contribution margin | 순매출 − 주문 귀속 변동비 | KRW/주문 | Data Platform (CH28) | 고정비와 감가상각은 별도로 둔다 |
+| Cost per order | 범위 내 운영 비용 / 기간 주문 | KRW/주문 | Data Platform (CH29) | 분모와 비용 범위를 고정한다 |
+| Contribution margin | 순매출 − 주문 귀속 변동비 | KRW/주문 | Data Platform (CH29) | 고정비와 감가상각은 별도로 둔다 |
 
 ## 8. 요금 구성과 원가 항목 (가정표)
 
