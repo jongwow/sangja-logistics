@@ -24,6 +24,7 @@
 ① research/design  blog/chNN/brief.md (모르는 것 3가지 포함) + notes.md + references.md
 ② build/verify     구현 → 테스트 → docs/evidence/ → tag chapter-NN (tag/push는 저자 승인)
 ③ write            jongwow-blog-v2/content/series/relay-logistics/NN-slug.md (draft: true)
+   ③-b humanize     헌법 §9.6: /humanize-scan → /humanize-korean(AI 문장만) → tools/blog/prose_guard.py exit 0
 ④ review           §10.4 검수 + §11.3 평가표 → Critical/Major 0건 → Jira In Review
 ```
 
