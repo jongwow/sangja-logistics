@@ -6,10 +6,10 @@
 
 | 항목 | 값 |
 |---|---|
-| 문서 상태 | v1.1 / 운영 체계 확정, 구현 및 집필 착수 전 |
-| 기준일 | 2026-11-30 |
-| 프로젝트명 | Relay Logistics (가상 회사, 작업명) |
-| 연재 구성 | 6개 시즌, 30편 |
+| 문서 상태 | v1.9 / 회사 이름 Sangja Logistics로 변경, CH01 집필 중 (이력 §13.4) |
+| 기준일 | 2026-12-05 |
+| 프로젝트명 | Sangja Logistics (가상 회사, ADR-0006) |
+| 연재 구성 | 6개 시즌, 30편. 회사 성장 순서 (ADR-0005). 1차 완주 = 시즌 3 gate(CH16) |
 | 주요 독자 | 중급 이상 데이터·백엔드·플랫폼 엔지니어, 물류 시스템 설계에 관심 있는 개발자 |
 | 결과물 | 한국어 기술 연재 + 재현 가능한 단일 코드 저장소 + 설계·실험 기록 |
 | 문서의 역할 | 프로젝트 헌법, 커리큘럼, 기술 설계 기준, 회차별 실행 명세, 집필 운영 매뉴얼 |
@@ -64,7 +64,7 @@
 
 - 기본 독자: SQL, HTTP API, 트랜잭션, 메시지 큐, 기본 분산 시스템에 익숙한 경력 2~8년차 엔지니어. 도메인 지식은 처음부터 설명한다.
 - 각 회차는 하나의 핵심 질문과 하나의 중심 trade-off를 갖는다. 보조 질문은 2~4개로 제한한다.
-- 본문은 통상 읽기 10~20분, 대표 글은 20~30분을 목표로 한다. 길이가 아니라 설명의 완결성이 우선이다.
+- 본문은 일반 글 10~15분, 대표(★) 글 20~30분을 목표로 한다. 일반 글은 이야기 중심으로 쓰고 세부 표·반례 목록·출처 판정은 저장소로 보낸다 (§9.1, ADR-0003). 길이가 아니라 설명의 완결성이 우선이다.
 - 수학은 직관, 목적함수, 제약, 결과 해석까지. 증명·복잡한 최적화 이론은 부록으로 보낸다.
 - 전체 CRUD 구현, 프레임워크 초기화, 반복적인 인프라 설정은 저장소에 둔다. 글에는 도메인, 결정, 실패 사례, 핵심 코드만 담는다.
 - 각 글에 모든 종류의 벤치마크를 억지로 넣지 않는다. 도메인 편은 상태 전이 검증, 트랜잭션 편은 동시성 테스트, 최적화 편은 비교 실험으로 증거를 달리한다.
@@ -87,17 +87,18 @@
 ## 1.6 성공 기준
 
 - **시즌 2:** 하나의 주문이 예약부터 출고까지 실제 코드로 실행되고 중복·취소·오류 상황에서도 정의된 불변 조건을 만족한다.
-- **시즌 3:** 동일한 주문의 이력이 운영 DB, 이벤트, 분석 모델에서 추적 가능하며 정합성 검증과 재처리가 실행된다.
-- **시즌 4:** 동일 시나리오에서 baseline과 개선 정책을 비교하고 효율과 SLA의 trade-off를 보고한다.
-- **시즌 5:** 여러 센터가 존재하는 환경에서 비용·재고·용량·배송 약속을 고려한 센터 할당을 실행하고 장애 시 정책을 검증한다.
-- **시즌 6:** 운영 지표, 주문별 원가, 시뮬레이션 투자 판단이 하나의 재현 가능한 데모로 연결된다.
+- **시즌 3:** 운영 DB 위 측정 계층으로 KPI를 계산하고, 동일 workload에서 baseline과 개선 정책(동선, 배치, 묶음, 인력)을 비교해 효율과 SLA의 trade-off와 CH01 단위 경제성의 변화를 보고한다.
+- **시즌 4:** 센터 추가를 시뮬레이션으로 판단하고, 여러 센터에서 비용·재고·용량·배송 약속을 고려한 센터 할당과 재고 배치를 실행한다.
+- **시즌 5:** 동일한 주문의 이력이 운영 DB, 이벤트, 분석 모델에서 추적 가능하며, 실시간 운영 상태와 정합성 검증이 실행된다.
+- **시즌 6:** 피크·장애 대응, 운송 추적, 시점 복원, 주문별 원가가 하나의 재현 가능한 데모로 연결된다.
+- **완주(ADR-0003, ADR-0005):** 우선순위는 ① 끝까지 완주 ② 독자에게 쓸모 ③ 저자의 학습·포트폴리오다. 1차 완주는 시즌 3 gate(CH16)까지 발행하는 것이고, 시즌 4~6은 2차 목표다. 글 한 편에 쓰는 세션은 3회를 넘기지 않는다. 넘기면 범위를 줄인다.
 - **출판:** 각 글에 해당 Git tag, 재현 명령, 실제 증거, 가정과 한계, 다음 글로 이어지는 연결점이 존재한다.
 
 # 2. 가상 회사와 물류 도메인
 
-## 2.1 Relay Logistics
+## 2.1 Sangja Logistics
 
-Relay Logistics는 중소 이커머스 고객사의 상품을 위탁 받아 보관하고 주문이 발생하면 출고를 대행하는 풀필먼트 회사다. 상품의 소유자는 고객사이며 Relay는 보관·작업·운송 연계 서비스에 대해 요금을 받는다. 배송 실행은 외부 운송사에 위탁한다.
+Sangja Logistics는 중소 이커머스 고객사의 상품을 위탁 받아 보관하고 주문이 발생하면 출고를 대행하는 풀필먼트 회사다. 상품의 소유자는 고객사이며 Sangja는 보관·작업·운송 연계 서비스에 대해 요금을 받는다. 배송 실행은 외부 운송사에 위탁한다.
 
 초기 회사는 수도권의 단일 물류센터 `FC-ICN-01`을 운영한다. 성장기에는 수도권 및 중부·남부의 가상 센터를 추가한다. 센터 이름과 지리적 위치는 모두 가상이며 실제 시설 데이터가 아니다.
 
@@ -200,19 +201,19 @@ flowchart LR
 
 | 지표 | 정의 | 주의 |
 |---|---|---|
-| On-time ship rate | 약속 출고 시각(`promised_ship_by`, 수락 시 확정)까지 인계된 주문 / 해당 기간 출고 약속 도래 주문 | 약속은 수락 시 고정, 사후 분모 제외 금지. 미출고도 분모 포함, 취소 제외 규칙 명시 |
-| Promise deferral rate | 당일 약속을 받지 못한 주문 / 15:00 이전 수락 주문 | 재고 부족(고객사 귀책)과 용량 부족(Relay 귀책)을 분리 |
+| On-time ship rate | 약속 출고 시각(`promised_ship_by`, 수락 시 확정)까지 마지막 parcel까지 인계된 주문 / 해당 기간 출고 약속 도래 주문 | 약속은 수락 시 고정, 사후 분모 제외 금지. 미출고도 분모 포함. 주문 단위. 기간 귀속은 `promised_ship_by`의 KST 날짜. 취소는 모두 분모 제외 — 약속 시각 이후 취소도 빠지는 한계가 있어 취소 건수를 함께 보고 (ADR-0002) |
+| Promise deferral rate | 15:00 이전 수락 주문 중 당일 약속을 받지 못한 주문 / 15:00 이전 수락 주문 | 비영업일 수락도 분모 포함. 사유 4종: 고객사 미입고(고객사 귀책) / Sangja 재고 오차·용량 부족(Sangja 귀책) / 비영업일 (ADR-0002) |
 | Order cycle time | 주문 접수 → 마지막 parcel 인계 시간 | p50/p95, 미완료 주문 별도 보고 |
 | Throughput | 단위 시간당 인계 완료 주문/라인 | 주문·라인·개수 단위 구분 |
 | Picking productivity | 완료 피킹 라인 / 실제 피킹 노동시간 | 재작업 및 이동 포함 정책 명시 |
 | Pick travel distance | 피킹 완료까지 이동 거리 합 / 라인 수 | graph 거리이며 실측 아님 |
-| Inventory accuracy | 실사 기준 일치 버킷 / 실사 대상 버킷 | 수량 차이 지표도 함께 보고 |
+| Inventory accuracy | 실사 기준 일치 버킷 / 실사 대상 버킷 (버킷 = SKU × location) | 수량 차이 지표도 함께 보고. lot은 lot 관리 상품 도입 시 재검토 (ADR-0002) |
 | Backlog | 미완료 작업/주문 수 및 연령 | 작업 단계, 약속 시각별 분리 |
 | Data freshness | 관측 시각 - 최신 반영 원천 이벤트 시각 | 이벤트 지연·source lag 분리 |
 | Cost per order | 해당 범위 운영 비용 / 해당 기간 주문 | 분모 및 비용 범위를 고정 |
 | Contribution margin | 순매출 - 해당 주문 귀속 변동비 | 고정비/설비 감가상각 별도 |
 
-기본 가상 SLA: 주문 수락 시점에 영업일·센터 용량·재고를 판정해 출고 약속 `promised_ship_by`를 확정하고 이후 바꾸지 않는다. 15:00 KST 이전 수락이고 조건을 충족하면 당일 20:00 인계, 아니면 다음 가능 영업일 20:00이다 (ADR-0001). 배송 완료 약속은 mock carrier 별도로 계산한다. 실제 SLA와 혼동하지 않는다. 운영 이벤트의 `occurred_at`은 UTC로 저장하고 업무 일자/마감 계산은 `Asia/Seoul`을 사용한다.
+기본 가상 SLA: 주문 수락 시점에 영업일·센터 용량·재고를 판정해 출고 약속 `promised_ship_by`를 확정하고 이후 바꾸지 않는다. 15:00 KST 이전 수락이고 조건을 충족하면 당일 20:00 인계, 아니면 다음 가능 영업일 20:00이다 (ADR-0001, KPI 정의 보완 ADR-0002). 배송 완료 약속은 mock carrier 별도로 계산한다. 실제 SLA와 혼동하지 않는다. 운영 이벤트의 `occurred_at`은 UTC로 저장하고 업무 일자/마감 계산은 `Asia/Seoul`을 사용한다.
 
 # 3. 시스템 및 데이터 설계 기준
 
@@ -376,16 +377,16 @@ flowchart TB
 | PostgreSQL | 03~ | 원자적 재고 변경, 제약, 동시성 | 다른 RDBMS |
 | Python + SimPy | 04~ | discrete event simulation, 알고리즘·실험 | 자체 event loop |
 | React + Canvas/SVG | 04 선택 | 최소 시각화·운영 콘솔 | 정적 SVG, CLI |
-| Kafka | 12~ | 팬아웃·retention·replay | DB polling, queue |
-| Debezium | 13~ | WAL CDC 및 outbox relay | polling publisher |
-| JSON Schema (registry 선택) | 12~ | 버전 관리와 계약 검증 | Avro, Protobuf |
-| Iceberg + S3-compatible storage | 14~ | 분석 스냅샷·스키마 진화 | Parquet 단독 |
-| Trino + catalog | 14~ | lakehouse 조회 | DuckDB, Spark |
-| dbt + Airflow | 15~ | SQL 모델·스케줄·재처리 | SQL scripts, cron |
-| Flink | 16~ | stateful event-time projection | consumer + SQL |
-| ClickHouse | 16~ | 분석용 실시간 집계 조회 | PostgreSQL, Pinot |
-| OR-Tools | 19~21 | 제약 최적화가 필요한 문제 | 단순 heuristic, exact small-case solver |
-| LightGBM | 23 선택 | 계절성 baseline 대비 예측 개선 검증 | seasonal naive, Poisson/regression |
+| Kafka | 20~ | 팬아웃·retention·replay | DB polling, queue |
+| Debezium | 21~ | WAL CDC 및 outbox relay | polling publisher |
+| JSON Schema (registry 선택) | 20~ | 버전 관리와 계약 검증 | Avro, Protobuf |
+| Iceberg + S3-compatible storage | 22~ | 분석 스냅샷·스키마 진화 | Parquet 단독 |
+| Trino + catalog | 22~ | lakehouse 조회 | DuckDB, Spark |
+| dbt + Airflow | 12~ | SQL 모델·스케줄·재처리 | SQL scripts, cron |
+| Flink | 23~ | stateful event-time projection | consumer + SQL |
+| ClickHouse | 23~ | 분석용 실시간 집계 조회 | PostgreSQL, Pinot |
+| OR-Tools | 13~15 | 제약 최적화가 필요한 문제 | 단순 heuristic, exact small-case solver |
+| LightGBM | 16 선택 | 계절성 baseline 대비 예측 개선 검증 | seasonal naive, Poisson/regression |
 | OpenTelemetry + Grafana | 08부터 점진 | 관측성, trace·metrics | 로그+간단 지표 |
 | Docker Compose | 03~ | 재현 가능한 로컬 프로필 | 네이티브 실행 |
 
@@ -395,10 +396,10 @@ flowchart TB
 
 - V0 (01~04): 도메인, 가상 창고, 시뮬레이터 skeleton, 운영 API/DB 기본 틀. 작업 완료는 mock 또는 최소 command interface.
 - V1 (05~11): 한 센터의 실제 논리 운영. DB 트랜잭션, task lease, 외부 API adapter, outbox table. 메시지 broker 없이도 동작.
-- V2 (12~15): 이벤트 backbone, CDC, lakehouse, 배치 데이터 모델. 기존 운영 command와 무관하게 분석 프로필을 켜고 끌 수 있음.
-- V3 (16~23): 실시간 운영 projection, 정합성/재처리, 피킹·slotting·batching·backpressure·인력 예측. 추천은 shadow부터.
-- V4 (24~27): 다중 센터 후보 선택, 재고 이동, peak·장애, 운송 추적. 초기 단일 DB 구조를 유지해도 센터별 ownership과 경쟁 조건을 실험할 수 있다.
-- V5 (28~30): 비용 정산, what-if simulation, end-to-end 통합 데모와 회고.
+- V2 (12~16): 한 센터의 측정과 최적화. 운영 DB 복제본 위 dbt 마트, 피킹·slotting·batching·인력 계획. 메시지 broker 없이 동작. 추천은 shadow부터.
+- V3 (17~19): 다중 센터. 투자 simulation, 센터 할당, 재고 배치. 초기 단일 DB 구조를 유지해도 센터별 ownership과 경쟁 조건을 실험할 수 있다.
+- V4 (20~25): 이벤트 backbone, CDC, lakehouse 이전, 실시간 운영 projection과 backpressure, 데이터 품질. 기존 운영 command와 무관하게 분석 프로필을 켜고 끌 수 있음.
+- V5 (26~30): peak·장애, 운송 추적, 시점 복원·재처리, 비용 정산, end-to-end 통합 데모와 회고.
 
 # 5. 공통 시뮬레이터와 실험 설계
 
@@ -502,7 +503,7 @@ faults:
 ## 5.5 실험 manifest 예시
 
 ```yaml
-experiment_id: CH21-E01
+experiment_id: CH15-E01
 status: NOT_RUN
 commit: null
 scenario: S01
@@ -517,37 +518,38 @@ artifacts: []
 limitations: [synthetic_workload, simplified_worker_behavior]
 ```
 
-결과 저장 경로는 `benchmarks/results/ch21/CH21-E01/`를 기본으로 한다. 설정 파일과 원자료 CSV/JSON, 그래프 생성 코드, 결과 요약을 함께 둔다. 거대한 원자료는 재생성 명령과 checksum만 커밋할 수 있다.
+결과 저장 경로는 `benchmarks/results/ch15/CH15-E01/`를 기본으로 한다. 설정 파일과 원자료 CSV/JSON, 그래프 생성 코드, 결과 요약을 함께 둔다. 거대한 원자료는 재생성 명령과 checksum만 커밋할 수 있다.
 
 # 6. 전체 연재 맵
 
+회차 순서는 회사의 성장 단계(P0 Launch, P1 Growth, P2 Network)를 따른다. 단계별 회사 상황과 터진 문제는 [growth-narrative.md](growth-narrative.md)에 있고, 글의 Hook은 거기서 시작한다. 2026-12-05에 기술 계층 순서에서 성장 순서로 회차를 재배열했다 (ADR-0005).
+
 | 시즌 | 회차 | 핵심 결과물 | 종료 gate |
 |---|---|---|---|
-| 1. 물류회사를 설계하다 | 01~04 | 도메인 맵, 요구사항, 가상 창고, simulator | S00 fixture와 S01 workload 재생 가능 |
-| 2. 물류센터를 움직이는 시스템 | 05~11 | OMS/IMS/WMS/WES/TMS-lite/RMS | 실제 API를 통해 정상 주문 출고·반품, 오류 복구 |
-| 3. 물류 데이터 플랫폼을 구축하다 | 12~18 | event backbone, CDC, lakehouse, streaming, quality | source→mart 추적 및 replay/reconciliation |
-| 4. 데이터로 물류센터를 최적화하다 | 19~23 | picking, slotting, batching, feedback, forecasting | 동일 workload에서 baseline과 정책 비교 |
-| 5. 물류 네트워크를 설계하다 | 24~27 | allocation, placement, resilience, tracking | 다중 센터 및 장애 상황 통합 시나리오 |
-| 6. 데이터가 회사를 운영하다 | 28~30 | 원가, simulation, 전체 통합 | 재현 가능한 데모, 결과·한계 공개 |
+| 1. 물류회사를 설계하다 (P0 전) | 01~04 | 도메인 맵, 요구사항, 가상 창고, simulator | S00 fixture와 S01 workload 재생 가능 |
+| 2. 물류센터를 움직이는 시스템 (P0) | 05~11 | OMS/IMS/WMS/WES/TMS-lite/RMS | 실제 API를 통해 정상 주문 출고·반품, 오류 복구 |
+| 3. 데이터로 흑자를 만들다 (P0) | 12~16 | KPI 마트, picking, slotting, batching, forecasting | 동일 workload에서 baseline과 정책 비교, CH01 손익 재계산 (1차 완주) |
+| 4. 물류센터를 늘리다 (P0에서 P1) | 17~19 | 투자 simulation, allocation, placement | 다중 센터 시나리오에서 할당·배치 실행 |
+| 5. 물류 데이터 플랫폼을 구축하다 (P1) | 20~25 | event backbone, CDC, lakehouse, streaming, control, quality | source→mart 추적, 실시간 projection, 오류 탐지와 복구 |
+| 6. 데이터로 네트워크를 운영하다 (P2) | 26~30 | peak·장애, tracking, replay, 원가, 통합 | 재현 가능한 데모, 결과·한계 공개 |
 
 ## 6.1 의존성 맵
 
 ```mermaid
 flowchart LR
   A[01~04 Domain / Sim] --> B[05~11 Operational]
-  B --> C[12~18 Data]
-  A --> D[19~23 Optimization]
-  B --> D
+  A --> C[12~16 Measure / Optimize]
+  B --> C
+  B --> D[17~19 Multi-center]
   C --> D
-  B --> E[24~27 Network]
+  B --> E[20~25 Data platform]
   C --> E
   D --> E
-  C --> F[28~30 Decisions]
-  D --> F
+  D --> F[26~30 Network / Decisions]
   E --> F
 ```
 
-정상 발행 순서는 01~30이다. 구현 spike는 순서와 무관하게 진행할 수 있지만 발행 시점의 tag에 미완료 미래 기능을 필수 의존성으로 두지 않는다. 아래 회차 명세의 `선행`은 핵심 의존성을 나타내며 나머지 이전 회차의 누적 구현도 함께 사용한다.
+정상 발행 순서는 01~30이다(2026-12-05 성장 순서로 번호를 다시 매겼다, ADR-0005). 구현 spike는 순서와 무관하게 진행할 수 있지만 발행 시점의 tag에 미완료 미래 기능을 필수 의존성으로 두지 않는다. 아래 회차 명세의 `선행`은 핵심 의존성을 나타내며 나머지 이전 회차의 누적 구현도 함께 사용한다.
 
 # 7. 회차별 실행 명세
 
@@ -556,14 +558,14 @@ flowchart LR
 회차 명세는 `chapters/chNN.md` 에 회차별로 분리되어 있다. 회차 작업 시 이 헌법과 해당 회차 파일 하나만 읽는다.
 
 
-**Season 1 — 물류회사를 설계하다**
+**Season 1 — 물류회사를 설계하다 (P0 전)**
 
 - [CH01. 데이터 엔지니어가 물류회사를 창업한다면](chapters/ch01.md)
 - [CH02. 주문 하나가 고객에게 도착하기까지](chapters/ch02.md)
 - [CH03. 물류센터를 데이터로 표현한다는 것](chapters/ch03.md)
 - [CH04. 물류센터의 가상 세계를 만들어보자](chapters/ch04.md)
 
-**Season 2 — 물류센터를 움직이는 시스템**
+**Season 2 — 물류센터를 움직이는 시스템 (P0)**
 
 - [CH05. 재고 100개는 정말 100개일까? ★](chapters/ch05.md)
 - [CH06. 마지막 상품 하나를 두 사람이 주문했다 ★](chapters/ch06.md)
@@ -573,35 +575,35 @@ flowchart LR
 - [CH10. 상품이 두 번 출고되지 않도록 설계하기 ★](chapters/ch10.md)
 - [CH11. 반품된 상품은 다시 재고가 될 수 있을까?](chapters/ch11.md)
 
-**Season 3 — 물류 데이터 플랫폼을 구축하다**
+**Season 3 — 데이터로 흑자를 만들다 (P0)**
 
-- [CH12. 물류센터에서 하루 100만 개의 이벤트가 발생한다면](chapters/ch12.md)
-- [CH13. 운영 DB의 데이터를 안전하게 가져오는 방법](chapters/ch13.md)
-- [CH14. 물류회사의 데이터 레이크를 설계하다](chapters/ch14.md)
-- [CH15. 물류 데이터 웨어하우스는 어떻게 설계해야 할까?](chapters/ch15.md)
-- [CH16. 지금 물류센터에서 무슨 일이 일어나고 있는가 ★](chapters/ch16.md)
-- [CH17. 어제의 재고를 다시 계산할 수 있을까? ★](chapters/ch17.md)
-- [CH18. 물류 데이터가 틀리면 물류센터도 멈춘다](chapters/ch18.md)
+- [CH12. 우리 센터는 지금 얼마나 잘하고 있을까?](chapters/ch12.md)
+- [CH13. 작업자는 왜 하루 종일 걸어 다닐까?](chapters/ch13.md)
+- [CH14. 상품을 어디에 배치해야 물류센터가 빨라질까?](chapters/ch14.md)
+- [CH15. 주문 100개를 어떤 단위로 묶어 처리할까? ★](chapters/ch15.md)
+- [CH16. 내일 물류센터에 몇 명의 작업자가 필요할까?](chapters/ch16.md)
 
-**Season 4 — 데이터로 물류센터를 최적화하다**
+**Season 4 — 물류센터를 늘리다 (P0에서 P1)**
 
-- [CH19. 작업자는 왜 하루 종일 걸어 다닐까?](chapters/ch19.md)
-- [CH20. 상품을 어디에 배치해야 물류센터가 빨라질까?](chapters/ch20.md)
-- [CH21. 주문 100개를 어떤 단위로 묶어 처리할까? ★](chapters/ch21.md)
-- [CH22. 물류센터의 병목을 실시간으로 제어할 수 있을까? ★](chapters/ch22.md)
-- [CH23. 내일 물류센터에 몇 명의 작업자가 필요할까?](chapters/ch23.md)
+- [CH17. 물류센터를 하나 더 짓기 전에 시뮬레이션해 보자 ★](chapters/ch17.md)
+- [CH18. 서울 고객의 주문을 어느 물류센터에서 출고할까? ★](chapters/ch18.md)
+- [CH19. 센터 세 곳에 재고를 어떻게 나눠 둘까?](chapters/ch19.md)
 
-**Season 5 — 물류 네트워크를 설계하다**
+**Season 5 — 물류 데이터 플랫폼을 구축하다 (P1)**
 
-- [CH24. 서울 고객의 주문을 어느 물류센터에서 출고할까? ★](chapters/ch24.md)
-- [CH25. 전국 물류센터에 재고를 어떻게 분산할까?](chapters/ch25.md)
+- [CH20. 하나의 사건을 여러 시스템이 알아야 한다면](chapters/ch20.md)
+- [CH21. 운영 DB의 데이터를 안전하게 가져오는 방법](chapters/ch21.md)
+- [CH22. 분석 데이터를 레이크하우스로 옮겨야 할 때](chapters/ch22.md)
+- [CH23. 지금 물류센터에서 무슨 일이 일어나고 있는가 ★](chapters/ch23.md)
+- [CH24. 물류센터의 병목을 실시간으로 제어할 수 있을까? ★](chapters/ch24.md)
+- [CH25. 물류 데이터가 틀리면 물류센터도 멈춘다](chapters/ch25.md)
+
+**Season 6 — 데이터로 네트워크를 운영하다 (P2)**
+
 - [CH26. 블랙프라이데이에도 물류센터는 멈추지 않아야 한다 ★](chapters/ch26.md)
 - [CH27. 주문부터 배송 완료까지 추적하는 시스템](chapters/ch27.md)
-
-**Season 6 — 데이터가 회사를 운영하다**
-
-- [CH28. 우리 회사는 주문 한 건당 얼마를 벌고 있을까? ★](chapters/ch28.md)
-- [CH29. 물류센터를 하나 더 짓기 전에 시뮬레이션해 보자 ★](chapters/ch29.md)
+- [CH28. 어제의 재고를 다시 계산할 수 있을까? ★](chapters/ch28.md)
+- [CH29. 우리 회사는 주문 한 건당 얼마를 벌고 있을까? ★](chapters/ch29.md)
 - [CH30. 데이터로 움직이는 물류회사의 완성 ★](chapters/ch30.md)
 
 # 8. 저장소 및 구현 운영
@@ -609,7 +611,7 @@ flowchart LR
 ## 8.1 저장소 구조 (목표)
 
 ```text
-relay-logistics/
+sangja-logistics/
 ├── README.md                        # 전체 연재 및 실행 안내 (한국어/영문 링크)
 ├── README.en.md
 ├── CLAUDE.md                        # AI 작업 지침 (헌법 경로, 역할 경계)
@@ -679,7 +681,7 @@ relay-logistics/
     └── e2e/
 ```
 
-폴더는 필요할 때 만든다. 빈 미래 모듈을 대량 생성하지 않는다. 구조의 Kotlin package와 Python package 경계는 Chapter 03~04에서 확정한다. 발행 원고(draft)는 블로그 저장소 `jongwow-blog-v2`의 `content/series/relay-logistics/NN-slug.md`에 `draft: true`로 직접 작성한다. 이 저장소의 `blog/chNN/`에는 brief·notes·references·evidence만 두고, 글은 tag와 commit SHA로 코드에 연결한다.
+폴더는 필요할 때 만든다. 빈 미래 모듈을 대량 생성하지 않는다. 구조의 Kotlin package와 Python package 경계는 Chapter 03~04에서 확정한다. 발행 원고(draft)는 블로그 저장소 `jongwow-blog-v2`의 `content/series/sangja-logistics/NN-slug.md`에 `draft: true`로 직접 작성한다. 이 저장소의 `blog/chNN/`에는 brief·notes·references·evidence만 두고, 글은 tag와 commit SHA로 코드에 연결한다.
 
 ## 8.2 실행 프로필 및 명령 계약
 
@@ -700,8 +702,8 @@ make up PROFILE=data-stream
 make verify-data SCENARIO=S00
 
 # 실험
-make experiment ID=CH21-E01
-make report ID=CH21-E01
+make experiment ID=CH15-E01
+make report ID=CH15-E01
 
 # 통합 검증 및 정리
 make smoke
@@ -709,7 +711,7 @@ make down
 ```
 
 - `core`: PostgreSQL + API. simulator는 Python 환경으로 실행 가능.
-- `events`: core + Kafka + CDC (CH12에는 polling publisher로 제한).
+- `events`: core + Kafka + CDC (CH20에는 polling publisher로 제한).
 - `data-batch`: events + object storage/catalog/Trino + transformation/orchestration.
 - `data-stream`: events + Flink/ClickHouse. batch 프로필 없이 독립 실행할 수 있게 한다.
 - `full`: 필요한 경우에만 통합 실행. 개인 노트북에서 전체 스택 상시 실행을 요구하지 않는다.
@@ -774,12 +776,23 @@ CI는 최소 프로필을 기본으로 한다. 큰 데이터 플랫폼과 장시
 
 비중의 기본값은 도메인/문제 20%, 설계 35%, 구현 20%, 검증 20%, 한계 5%다. 실제 회차 특성에 맞게 조정한다.
 
+**일반 글과 대표(★) 글 (ADR-0003).** 위 10단계는 대표 글의 전체 구조다. 일반 글은 아래 6단계로 짧게 쓴다. 각 단계에 위 10단계가 대응한다.
+
+1. 장면 (Hook): 숫자나 실패 한 장면으로 시작한다.
+2. 이번 질문 (Context, Domain, Requirements): 핵심 질문 한 줄과 이전 편과의 연결. 용어는 필요한 만큼만 푼다.
+3. 선택지 (Design alternatives): 2~3개. 단순한 baseline을 공정하게 다룬다.
+4. 내가 고른 것 (Decision): 이유와 포기한 것.
+5. 해 보니 (Implementation, Verification): 증거 한두 개와 틀렸던 것 하나.
+6. 한계와 다음 (Trade-offs, Next): 실패하는 조건, 다음 질문, tag와 실행 명령.
+
+대표 글은 여기에 핵심 코드 발췌, 증거 표(방법·환경·결과·반례), ADR 요약, 재현 절차를 더한다. 일반 글이라도 tag, 재현 명령, 가정과 한계, 다음 글 연결(§1.6 출판 기준)은 짧게라도 남긴다.
+
 ## 9.2 회차 초안 템플릿
 
 ```markdown
 ---
 title: ""
-translationKey: "series/relay-logistics/NN-slug"
+translationKey: "series/sangja-logistics/NN-slug"
 draft: true
 tags:
   - logistics
@@ -820,6 +833,29 @@ experiment_refs: []
 - 기술 비교는 표로, 처리 흐름은 sequence diagram으로, 상태 전이는 state diagram으로 표현한다.
 - 용어 일관성: order/line/task/parcel/shipment을 혼용하지 않는다. 재고 정확성, 이벤트 전달 보장, exactly-once의 scope를 명확히 한다.
 - 현직 대기업 개발자를 독자로 상정하되 실제로 그들이 어떻게 반응할지 보장하지 않는다. 읽는 사람이 trade-off에 이견을 제시할 여지를 남긴다.
+- AI 문체(번역투, 기계적 병렬, "A가 아니라 B" 대구 반복, 같은 종결어미 연속, 특수문자 남용)를 줄인다. 절차는 §9.6이다.
+- 본문 수치는 이해하기 쉬운 단위로 반올림한다(예: 1,245원은 "1,200원 남짓", 861.7만원은 "900만원 가까이"). 정확한 값은 저장소(설정, evidence)에 두고 본문에서 링크한다. 반올림한 값끼리 더하고 뺀 결과가 맞도록 표의 단위를 고른다.
+- 작업 과정이나 산출물 목록을 길게 설명하지 않는다. 독자가 읽을 이유가 없는 메타 설명("이번 회차는 무엇을 만들었다")은 저장소 README와 evidence로 보낸다.
+- AI 사용 표기는 글 머리 한 줄로 한다: "이 글은 AI의 도움을 적극적으로 받아 작성되었습니다 :)" (저자 결정 2026-12-06). "AI의 도움"은 블로그의 `series/sangja-logistics/ai-usage` 페이지로 링크한다. 그 페이지는 AI를 어디에 쓰는지와 지키는 원칙만 짧게 적고, AI와 저자의 역할을 나눠 적지 않는다.
+
+## 9.6 문체 윤문 파이프라인
+
+AI가 쓴 원고가 AI처럼 읽히지 않게 하는 절차다. 도구는 [im-not-ai](https://github.com/epoko77-ai/im-not-ai)의 `humanize-korean` 스킬(MIT, Claude Code 플러그인)이다. 이 스킬은 내용은 그대로 두고 문체·리듬·표현만 고친다.
+
+**적용 범위.** AI가 쓴 문장에만 고쳐 쓰기를 적용한다. 저자가 쓴 문장에는 진단(`/humanize-scan`)만 돌리고, 고칠지는 저자가 정한다(§10.5). `AI 초안 — 저자 검토 전` 블록도 AI 문장이므로 대상이다. 다만 윤문해도 표시는 그대로 두고, 저자 검토 뒤에만 지운다.
+
+**순서.** 원고 작성(③ write)이 끝난 뒤, §10.4 검수 전에 돈다.
+
+1. 원본을 보존한다: `cp <원고> blog/chNN/humanize/before.md`
+2. 진단: `/humanize-scan`에 원고 본문을 넣는다. "손볼 게 적습니다"면 4번으로 간다.
+3. 윤문: `/humanize-korean`을 장르 `blog`, 강도 보수(light 또는 standard 경로)로 돌린다. 작업 폴더는 `blog/chNN/humanize/`다(`_workspace/`는 커밋하지 않는다). 결과를 원고에 반영한다.
+4. 가드: `uv run tools/blog/prose_guard.py blog/chNN/humanize/before.md <원고>`. exit 0이어야 한다. 실패하면 바뀐 보호 항목(숫자, 표, 코드, 링크, 제목, 표시)을 원본대로 되돌리고 다시 돌린다.
+5. 블로그 저장소의 `content.test.ts`를 돌린다.
+6. 기록: `blog/chNN/humanize/report.md`에 진단 판정, 경로, 변경률, 가드 결과를 남긴다. `before.md`는 커밋하지 않는다(원고의 git 이력으로 충분하다).
+
+**가드가 막는 것.** frontmatter, HTML 주석, 코드 블록(mermaid 포함), 표, 제목, 인라인 코드, 링크, 숫자, `[Rnn]` 출처 표시, KaTeX `\$`, `AI 초안 — 저자 검토 전`·`[저자가 쓸 곳]` 표시다. 이 중 하나라도 바뀌면 문체 수정이 아니라 내용 수정이므로 실패로 본다.
+
+**하지 않는 것.** 윤문으로 내용을 더하거나 빼지 않는다. 윤문 결과를 "사람이 썼다"는 근거로 쓰지 않는다. 글 머리의 AI 사용 표기는 윤문 여부와 관계없이 유지한다.
 
 ## 9.4 시각 자료 기준
 
@@ -838,7 +874,7 @@ experiment_refs: []
 
 ## 9.5 대표 글 전략
 
-CH05, CH06, CH10, CH16, CH17, CH21, CH22, CH24, CH26, CH28, CH29, CH30은 특히 검증과 설계 대안에 투자할 후보(★)다. 그중 CH05, CH17, CH22, CH24, CH29, CH28을 포트폴리오 대표 묶음으로 고려한다. 모든 글이 같은 깊이를 가져야 하는 것은 아니다.
+CH05, CH06, CH10, CH23, CH28, CH15, CH24, CH18, CH26, CH29, CH17, CH30은 특히 검증과 설계 대안에 투자할 후보(★)다. 그중 CH05, CH28, CH24, CH18, CH17, CH29를 포트폴리오 대표 묶음으로 고려한다. 모든 글이 같은 깊이를 가져야 하는 것은 아니다.
 
 영문 README에 Problem → Design → Evidence → Limitations → Link 구조로 대표 글의 요약을 제공한다. 영어 번역은 한국어 연재 진행을 늦추지 않도록 대표 글부터 선택적으로 수행한다.
 
@@ -959,6 +995,7 @@ Critical/Major를 해결하기 전에는 발행 가능으로 판정하지 마라
 - [ ] 도표의 데이터·레이블·화살표가 본문과 일치한다.
 - [ ] 코드와 글이 동일 commit 기준이며 독자 실행 명령이 유효하다.
 - [ ] secret, 실제 개인 정보, 비공개 업무 데이터가 없다.
+- [ ] 문체 윤문 파이프라인(§9.6)을 돌렸고 `prose_guard.py`가 exit 0이다.
 - [ ] 검수의 Critical/Major 이슈를 해결했다.
 - [ ] 다음 회차와의 연결 및 현재 한계를 명시했다.
 - [ ] 발행 이후 tag와 URL을 진행표에 기록했다.
@@ -976,14 +1013,25 @@ Critical/Major를 해결하기 전에는 발행 가능으로 판정하지 마라
 | Writing & visualization | 15 | 읽기 흐름, 정확한 예제, 유용한 도표 |
 | Series continuity | 5 | 누적 시스템, 선행/다음 회차 |
 
-권장 발행 수준은 85/100 이상이면서 Critical/Major 0건이다. 점수는 reviewer가 근거와 함께 매긴다. 자기 평가를 객관적인 업계 검증으로 표현하지 않는다.
+권장 발행 수준은 대표(★) 글 85/100 이상, 일반 글 80/100 이상이며 둘 다 Critical/Major 0건이다. 일반 글은 아래 배점을 쓴다 (ADR-0003).
+
+| 영역 | 대표 글 | 일반 글 |
+|---|---:|---:|
+| Domain correctness | 20 | 20 |
+| System design | 20 | 20 |
+| Data engineering | 15 | 15 |
+| Evidence & reproducibility | 25 | 15 |
+| Writing & visualization | 15 | 25 |
+| Series continuity | 5 | 5 |
+
+일반 글에서 증거 비중을 낮춰도 correctness와 evidence의 치명적 오류 차단은 그대로다. 점수는 reviewer가 근거와 함께 매긴다. 자기 평가를 객관적인 업계 검증으로 표현하지 않는다.
 
 ## 11.4 진행 현황
 
 진행 상태의 Source of Truth는 Jira다. 이 문서에 사본 표를 두지 않는다 (드리프트 방지).
 
 ```text
-project = DEV AND labels = "proj:relay-logistics" ORDER BY created ASC
+project = DEV AND labels = "proj:sangja-logistics" ORDER BY created ASC
 ```
 
 - 시즌 = Epic (끝이 있음), 회차 = Story. 다음 시즌 티켓은 직전 시즌 gate 통과 시 생성한다.
@@ -995,7 +1043,7 @@ project = DEV AND labels = "proj:relay-logistics" ORDER BY created ASC
 
 발행 날짜는 현재 고정하지 않는다. 단일 회차 또는 회차 묶음마다 research/design → build/verify → write/review 순서를 따른다. 한 번에 진행 중인 글은 1~2개로 제한하고, 첫 시즌 완료 후 다음 시즌의 실제 작업량을 다시 평가한다. 30편 전체를 선개발한 뒤 발행하지 않는다.
 
-개인 프로젝트의 주요 위험은 완성도 부족보다 과도한 범위와 중단이다. 매 시즌이 독립적으로 실행 가능한 checkpoint가 되게 한다. 특히 CH11 완료만으로도 운영 시스템 프로젝트, CH18 완료만으로도 end-to-end 데이터 플랫폼 프로젝트로 공개할 수 있어야 한다.
+개인 프로젝트의 주요 위험은 완성도 부족보다 과도한 범위와 중단이다. 이 프로젝트에서 완주는 품질·범위보다 우선한다(ADR-0003). 매 시즌이 독립적으로 실행 가능한 checkpoint가 되게 한다. 특히 CH11 완료만으로도 운영 시스템 프로젝트, CH16 완료만으로도 "운영 시스템과 데이터로 흑자를 만든 회사" 프로젝트, CH25 완료만으로도 end-to-end 데이터 플랫폼 프로젝트로 공개할 수 있어야 한다.
 
 # 12. 레퍼런스와 사실 검증
 
@@ -1005,12 +1053,12 @@ project = DEV AND labels = "proj:relay-logistics" ORDER BY created ASC
 
 | 자료 | 관련 회차 | 활용 범위 |
 |---|---|---|
-| [쿠팡을 움직이는 WMS 물류 기술의 비밀](https://news.coupang.com/archives/18754/) | 01~03, 24 | WMS, 물류 흐름, 배송지와 재고 기반 센터 선택 공개 사례 |
-| [The evolution of Amazon’s inventory planning system](https://www.amazon.science/latest-news/the-evolution-of-amazons-inventory-planning-system) | 23~25 | 재고 배치, 주문 할당, 공급망 계획의 문제 정의 |
-| [How Amazon reworked its fulfillment network to meet customer demand](https://www.amazon.science/news-and-features/how-amazon-reworked-its-fulfillment-network-to-meet-customer-demand) | 24~25, 29 | 물류 네트워크 지역화 및 서비스·비용 고려 |
+| [쿠팡을 움직이는 WMS 물류 기술의 비밀](https://news.coupang.com/archives/18754/) | 01~03, 18 | WMS, 물류 흐름, 배송지와 재고 기반 센터 선택 공개 사례 |
+| [The evolution of Amazon’s inventory planning system](https://www.amazon.science/latest-news/the-evolution-of-amazons-inventory-planning-system) | 16, 18~19 | 재고 배치, 주문 할당, 공급망 계획의 문제 정의 |
+| [How Amazon reworked its fulfillment network to meet customer demand](https://www.amazon.science/news-and-features/how-amazon-reworked-its-fulfillment-network-to-meet-customer-demand) | 17~19 | 물류 네트워크 지역화 및 서비스·비용 고려 |
 | [We replaced Redis with MySQL for inventory reservations—and it scaled](https://shopify.engineering/scaling-inventory-reservations) | 05~06, 26 | 예약 정합성, 관계형 DB 선택, shadow migration 비교 |
-| [How Amazon robots navigate congestion](https://www.amazon.science/latest-news/how-amazon-robots-navigate-congestion) | 19, 21~22 | 물리적 혼잡과 작업 할당; 인간 피킹 모델에 그대로 적용하지 않음 |
-| [How events like Prime Day helped Amazon navigate the pandemic](https://www.amazon.science/latest-news/how-peak-events-like-prime-day-helped-amazon-navigate-the-pandemic) | 23, 26, 29 | 피크 계획과 capacity/시뮬레이션 문제 |
+| [How Amazon robots navigate congestion](https://www.amazon.science/latest-news/how-amazon-robots-navigate-congestion) | 13, 15, 24 | 물리적 혼잡과 작업 할당; 인간 피킹 모델에 그대로 적용하지 않음 |
+| [How events like Prime Day helped Amazon navigate the pandemic](https://www.amazon.science/latest-news/how-peak-events-like-prime-day-helped-amazon-navigate-the-pandemic) | 16~17, 26 | 피크 계획과 capacity/시뮬레이션 문제 |
 
 ## 12.2 기술 문서 탐색 시작점
 
@@ -1041,8 +1089,8 @@ project = DEV AND labels = "proj:relay-logistics" ORDER BY created ASC
 | Claim ID | 주장 | 분류 | 근거 링크/경로 | 확인일 | 제한 |
 |---|---|---|---|---|---|
 | CH06-C01 | 조건부 update가 oversell을 방지했다 | MEASURED_LOCAL | test report + commit | YYYY-MM-DD | 단일 PostgreSQL 환경 |
-| CH21-C01 | batch policy가 거리/라인을 줄였다 | SIMULATED | experiment manifest + raw results | YYYY-MM-DD | synthetic workload |
-| CH24-C01 | 가상 센터의 배송비 가정 | ASSUMPTION | scenario config | YYYY-MM-DD | 실제 운송료 아님 |
+| CH15-C01 | batch policy가 거리/라인을 줄였다 | SIMULATED | experiment manifest + raw results | YYYY-MM-DD | synthetic workload |
+| CH18-C01 | 가상 센터의 배송비 가정 | ASSUMPTION | scenario config | YYYY-MM-DD | 실제 운송료 아님 |
 ```
 
 위 두 결과 주장은 기록 양식의 예시이며 실제 측정 결과가 아니다. 첫 발행 전 검증 상태를 확인하고 미실행 주장은 `NOT_RUN`으로 변경하거나 삭제한다.
@@ -1053,8 +1101,8 @@ project = DEV AND labels = "proj:relay-logistics" ORDER BY created ASC
 
 ## 13.1 범위 조정 원칙
 
-- 첫 번째 완결 목표: CH01~11. 최소한의 운영 API, PostgreSQL, simulator만으로 완성한다. CH12 이후 인프라를 미리 도입하지 않는다.
-- 두 번째 목표: CH12~18. 데이터 플랫폼 연결과 정합성이 완료되어야 최적화 기능을 본격적으로 시작한다.
+- 첫 번째 완결 목표: CH01~11. 최소한의 운영 API, PostgreSQL, simulator만으로 완성한다. CH20 이후 인프라(Kafka, CDC, lakehouse, streaming)를 미리 도입하지 않는다.
+- 두 번째 목표(1차 완주): CH12~16. 운영 DB 복제본 위 측정 계층으로 KPI를 재고, 시뮬레이터에서 노동비 최적화를 검증한다. 데이터 플랫폼(CH20~25)은 다중 센터와 소비자 증가가 요구할 때 도입한다 (ADR-0005).
 - 어려운 기술은 spike로 제한한다. 예: Iceberg sink 호환성을 검증하지 못하면 batch writer를 채택하고 해당 제약을 설명한다.
 - 단순화가 필요한 순서: 화려한 UI → 복잡한 배포 → 고급 ML → exact optimizer → 추가 비즈니스 예외. 핵심 재고 불변 조건·테넌트 격리·이벤트 계약·실험 정직성은 제거하지 않는다.
 - 회차가 과도하게 커지면 핵심 질문을 유지한 채 부록 또는 후속 글로 분리한다. 30편은 목표 구성이지 변경 불가능한 계약이 아니다. 번호·제목 변경 시 기존 발행 링크를 보존한다.
@@ -1090,9 +1138,16 @@ project = DEV AND labels = "proj:relay-logistics" ORDER BY created ASC
 | 1.0 | 2026-11-30 | 초기 연재 마스터 플랜 | 6개 시즌 30편, 공통 설계 및 검증 기준, 집필/AI 운영 |
 | 1.1 | 2026-11-30 | 헌법/회차 명세 분리, 진행표→Jira, 원고 위치→블로그 저장소, 10.5 학습 운영 추가 | AI 컨텍스트 비용 절감, 사본 드리프트 제거, 학습 목표 보호 |
 | 1.2 | 2026-11-30 | §2.7 출고 약속을 수락 시점에 확정, Promise deferral rate 추가 (ADR-0001). §2.2 주문당 이벤트 목표를 잠정으로 표시 | 사후 판정으로 SLA 분모를 조작할 수 있는 경로 제거. 이벤트 30/33은 근거가 없어 CH02 이벤트 카탈로그에서 확정 (CH01 Codex 검토) |
+| 1.3 | 2026-12-02 | §2.7 KPI 정의 보완 (ADR-0002): Promise deferral 분자를 15:00 이전 수락으로 한정, 비영업일 분모 포함·사유 추가, 재고 부족을 고객사 미입고/Sangja 재고 오차로 분리. On-time 취소 전부 제외·주문 단위(마지막 parcel)·KST 날짜 귀속. Inventory accuracy 버킷 = SKU × location | 분자·분모 대상 불일치와 재고 부족 귀책 왜곡 제거, 집계 grain 확정. 약속 시각 이후 취소 제외는 한계로 명시 (CH01 §10.4 검수, 저자 결정) |
+| 1.4 | 2026-12-05 | 로드맵 재정리 (ADR-0003): 목표 우선순위(완주 > 독자 > 학습·포트폴리오), 1차 완주 = 시즌 3 gate, CH14를 CH15에 합침(번호 유지, 29편), 일반 글/대표 글 구조(§9.1)와 평가 배점(§11.3), 글 한 편 세션 상한 3회 | CH01이 1주 넘게 걸려 완주 위험이 커짐. 시즌 4~6 목차는 시즌 3 이후 확정. 제안서: `docs/plan/roadmap-v2-proposal.md` |
+| 1.5 | 2026-12-05 | 성장 서사 (ADR-0004): 회차 번호·선행·순서는 유지하고, 시즌을 성장 단계(P0~P2)에 연결, 회차마다 회사 상황·터진 문제·푸는 기술을 `growth-narrative.md`에 정리 | 저자가 "기술 중심은 유지하되 회사가 성장하는 순서로 구축하고 문제를 푸는 연재"를 원함. 기술 주제 나열처럼 읽히는 문제 해소 |
+| 1.6 | 2026-12-05 | 회차 재배열 (ADR-0005, ADR-0004 대체): 기술 계층 순서에서 회사 성장 순서로. 시즌 3 = 데이터로 흑자(구 15·19·20·21·23 → 12~16), 시즌 4 = 센터 늘리기(구 29·24·25 → 17~19), 시즌 5 = 데이터 플랫폼(구 12·13·14·16·22·18 → 20~25), 시즌 6 = 구 26·27·17·28·30 → 26~30. 1차 완주 = CH16, CH14 합침 철회(30편). §1.6, §4.2, §4.3, §6, §7, §11.5, §12.1, §13.1 갱신 | 적자 회사가 Kafka·Flink부터 짓고, 센터 증설 판단(구 CH29)이 센터 10개 이후에 오는 등 성장 순서와 충돌. 이전 회차 번호는 ADR-0005 매핑표 참고. ADR·evidence·이력 행의 번호는 당시 번호 그대로 둔다 |
+| 1.7 | 2026-12-06 | §9.6 문체 윤문 파이프라인 추가(im-not-ai `humanize-korean` + `tools/blog/prose_guard.py`), §9.3에 AI 문체 항목, §11.2 DoD에 가드 통과 항목. 회차 제목 4개 변경(CH12, CH19, CH20, CH22) | 저자가 연재 글의 AI 티를 줄이는 파이프라인을 요청. 윤문이 숫자·표·코드·검토 표시를 바꾸지 못하게 결정적 가드를 둠. 제목은 성장 서사(ADR-0005)와 P1 규모에 맞춤 |
+| 1.8 | 2026-12-06 | §9.3 글쓰기 규칙 3개 추가: 본문 수치 반올림(정확한 값은 저장소), 메타 설명 줄이기, AI 사용 표기 한 줄 | 저자 피드백 (CH01 원고 검토) |
+| 1.9 | 2026-12-06 | 회사 이름을 Relay Logistics에서 Sangja Logistics로, 블로그 경로를 `series/sangja-logistics/`로 변경 (ADR-0006). Jira 라벨, GitHub 저장소, 로컬 폴더는 승인 뒤 변경 | 같은 업종의 실존 회사(런던 택배 스타트업 Relay)와 이름이 겹침 |
 
 새 변경 사항은 이 표와 관련 ADR에 기록한다. 이미 발행한 글의 사실관계를 수정해야 한다면 정정 시각과 이유를 해당 글에도 표시한다.
 
 ---
 
-**최종 원칙:** 복잡한 시스템을 만들 수 있다는 사실보다, 어떤 문제에 어떤 복잡성이 필요한지 판단하고 그 선택의 결과를 재현 가능하게 증명하는 것이 이 연재의 목적이다. Relay Logistics는 실제 물류회사의 비공개 구현을 모방하는 프로젝트가 아니라 공개 지식, 가상의 물리 환경, 직접 작성한 코드와 검증 가능한 실험으로 하나의 산업 시스템을 이해하는 과정이다.
+**최종 원칙:** 복잡한 시스템을 만들 수 있다는 사실보다, 어떤 문제에 어떤 복잡성이 필요한지 판단하고 그 선택의 결과를 재현 가능하게 증명하는 것이 이 연재의 목적이다. Sangja Logistics는 실제 물류회사의 비공개 구현을 모방하는 프로젝트가 아니라 공개 지식, 가상의 물리 환경, 직접 작성한 코드와 검증 가능한 실험으로 하나의 산업 시스템을 이해하는 과정이다.

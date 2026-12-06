@@ -1,11 +1,11 @@
-# Relay Logistics
+# Sangja Logistics
 
 > **Engineering a Logistics Company** — 데이터 엔지니어가 물류회사를 만든다면.
 > From a single order to an intelligent logistics network.
 
-가상의 3PL 물류회사 Relay Logistics의 주문·재고·창고 작업·출고·반품 시스템을 만들고, 그 데이터로 피킹·인력·재고·물류 네트워크를 최적화하는 과정을 설계·코드·실험으로 기록하는 연재 프로젝트입니다.
+가상의 3PL 물류회사 Sangja Logistics의 주문·재고·창고 작업·출고·반품 시스템을 만들고, 그 데이터로 피킹·인력·재고·물류 네트워크를 최적화하는 과정을 설계·코드·실험으로 기록하는 연재 프로젝트입니다.
 
-- 연재: [jongwow.kr/series/relay-logistics](https://jongwow.kr/series/relay-logistics) (준비 중)
+- 연재: [jongwow.kr/series/sangja-logistics](https://jongwow.kr/series/sangja-logistics) (준비 중)
 - 계획: [`docs/plan/constitution.md`](docs/plan/constitution.md) · 회차 명세: [`docs/plan/chapters/`](docs/plan/chapters/)
 
 ## 현재 상태
@@ -28,12 +28,12 @@ uv run tests/economics/check_unit_economics.py
 
 | 시즌 | 회차 | 주제 |
 |---|---|---|
-| 1 | 01~04 | 물류회사를 설계하다 |
-| 2 | 05~11 | 물류센터를 움직이는 시스템 |
-| 3 | 12~18 | 물류 데이터 플랫폼을 구축하다 |
-| 4 | 19~23 | 데이터로 물류센터를 최적화하다 |
-| 5 | 24~27 | 물류 네트워크를 설계하다 |
-| 6 | 28~30 | 데이터가 회사를 운영하다 |
+| 1 | 01~04 | 물류회사를 설계하다 (P0 전) |
+| 2 | 05~11 | 물류센터를 움직이는 시스템 (P0) |
+| 3 | 12~16 | 데이터로 흑자를 만들다 (P0) |
+| 4 | 17~19 | 물류센터를 늘리다 (P0에서 P1) |
+| 5 | 20~25 | 물류 데이터 플랫폼을 구축하다 (P1) |
+| 6 | 26~30 | 데이터로 네트워크를 운영하다 (P2) |
 
 ## 원칙
 

@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-연재 프로젝트 **Engineering a Logistics Company** (가상 3PL Relay Logistics)의 코드·설계·실험 저장소.
+연재 프로젝트 **Engineering a Logistics Company** (가상 3PL Sangja Logistics)의 코드·설계·실험 저장소.
 
 ## 읽는 순서 (토큰 절약)
 
@@ -23,7 +23,8 @@
 ```
 ① research/design  blog/chNN/brief.md (모르는 것 3가지 포함) + notes.md + references.md
 ② build/verify     구현 → 테스트 → docs/evidence/ → tag chapter-NN (tag/push는 저자 승인)
-③ write            jongwow-blog-v2/content/series/relay-logistics/NN-slug.md (draft: true)
+③ write            jongwow-blog-v2/content/series/sangja-logistics/NN-slug.md (draft: true)
+   ③-b humanize     헌법 §9.6: /humanize-scan → /humanize-korean(AI 문장만) → tools/blog/prose_guard.py exit 0
 ④ review           §10.4 검수 + §11.3 평가표 → Critical/Major 0건 → Jira In Review
 ```
 
@@ -40,7 +41,7 @@
 <!-- JIRA-LINK:START -->
 ## Jira 연동 (jongwow-jira 하네스)
 
-이 레포 = DEV `proj:relay-logistics`. **Jira 가 할 일의 SoT** — 로컬 md 는 맥락 문서다. 규약·필드·prefix 맵: `~/workspace/jongwow-jira/docs/jira-runtime.md` (추측 금지, 여기 복사 금지 — 드리프트).
+이 레포 = DEV `proj:sangja-logistics`. **Jira 가 할 일의 SoT** — 로컬 md 는 맥락 문서다. 규약·필드·prefix 맵: `~/workspace/jongwow-jira/docs/jira-runtime.md` (추측 금지, 여기 복사 금지 — 드리프트).
 
 **시키지 않아도 Jira 먼저**:
 ① 방향 질문·세션 시작 → 열린 티켓 조회. **로컬 md 만 보고 답하지 않는다**
@@ -50,7 +51,7 @@
 　　**`Done` 은 사람이 산출물을 읽은 뒤에만.** 에이전트가 대신 판단하지 않는다 — 나가는 조건은 `jira-runtime.md` §`In Review` 의 정의. 유일한 예외는 같은 문서 §증거만으로 Done 의 블록에 적힌 유형이다(훅이 다시 계산해 판정한다, `DEV-693`)
 ⑤ 세션 마무리 → 바뀐 상태가 Jira 에 반영됐는지 확인
 
-열린 티켓: `project = DEV AND labels = "proj:relay-logistics" AND statusCategory != Done ORDER BY priority DESC`
+열린 티켓: `project = DEV AND labels = "proj:sangja-logistics" AND statusCategory != Done ORDER BY priority DESC`
 — 제목 prefix(`[CALTO]` 등)로 JQL 검색 금지. 조회 SoT 는 `labels`.
 
 커밋: 브랜치는 **세션 단위**이고 `/session-start` 가 만든다 — worktree 를 켠 레포(`jira-runtime.md` §세션 worktree)는 `EnterWorktree` 로 세션 worktree 에 들어가 `worktree-*`, 나머지는 `session-YYYY-MM-DD` 다 (티켓 단위가 아니다 — 한 세션에 티켓이 여럿이다). 브랜치에 키가 없어 훅이 아무것도 안 하므로 **제목에 직접 `(DEV-123)`** 을 넣는다. 키는 사람·grep 용 — Jira 패널엔 안 뜬다(GitHub 연동 없음).

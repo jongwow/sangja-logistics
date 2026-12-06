@@ -10,3 +10,5 @@ build/
 target/
 node_modules/
 .claude/worktrees/
+_workspace/
+blog/*/humanize/before.md

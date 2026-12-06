@@ -77,7 +77,7 @@ def compute(e: dict, p: dict) -> dict:
         "shipping": f["shipping_per_parcel"] * d["parcels_per_order"],
         "inbound (steady state: units in = units out)": f["inbound_per_unit"] * units,
         "storage (monthly fee / monthly orders)": inventory_cbm * f["storage_per_cbm_month"] / orders_month,
-        # Non-fault returns are re-billed (processing + freight); fault returns are absorbed by Relay.
+        # Non-fault returns are re-billed (processing + freight); fault returns are absorbed by Sangja.
         "returns (non-fault: processing + freight re-billed)": (
             (d["return_rate"] - fault) * (f["return_per_return"] + f["return_shipping_per_parcel"])
         ),
@@ -91,7 +91,7 @@ def compute(e: dict, p: dict) -> dict:
         f"labor ({labor_s:.1f} s net / {v['labor_utilization']:.0%} = {labor_s * paid:.1f} s paid)":
             labor_s * paid / 3600 * v["labor_per_hour"],
         "return freight (all returns)": d["return_rate"] * v["return_carrier_cost_per_parcel"],
-        # Re-ship the correct order for fault returns at Relay's cost: carrier + packaging + pick/pack labor.
+        # Re-ship the correct order for fault returns at Sangja's cost: carrier + packaging + pick/pack labor.
         "re-shipment of fault returns": reship * (
             v["carrier_cost_per_parcel"] + v["packaging_cost_per_order"]
             + outbound_s * paid / 3600 * v["labor_per_hour"]
