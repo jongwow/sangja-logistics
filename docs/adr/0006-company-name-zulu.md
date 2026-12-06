@@ -14,5 +14,8 @@
   - 이름에 붙일 수 있는 뜻: Zulu는 NATO 음성 문자의 Z이고, "Zulu time"은 UTC를 가리킨다. 이름의 의미는 저자가 정한다(미정).
   - Zulu는 남아프리카 민족의 이름이기도 하다. 영문판을 낼 때 이 점이 문제 될 수 있다.
   - 바뀌지 않는 것: 기술 용어 `outbox relay`/`polling relay`(CH10, CH21)는 회사 이름이 아니다.
-  - 순서: 문서와 블로그 경로를 먼저 바꾼다(이 ADR). GitHub 저장소 이름, Jira 라벨 `proj:relay-logistics`, jongwow-jira의 라벨 매핑, 로컬 폴더 이름은 저자 승인 뒤 한꺼번에 바꾼다. 그 전까지 문서 속 Jira 라벨은 옛 이름 그대로 둔다.
-  - GitHub가 옛 URL을 새 URL로 넘겨주므로 `git clone` 안내는 저장소 이름을 바꾼 뒤에 동작한다. 발행 전에 확인한다.
+  - 순서: 문서와 블로그 경로를 먼저 바꿨다. 저자 승인 뒤 같은 날 다음을 바꿨다.
+    - GitHub 저장소: `jongwow/relay-logistics` → `jongwow/zulu-logistics`. 옛 URL은 GitHub가 새 URL로 넘겨준다
+    - Jira 티켓 8개: 라벨 `proj:relay-logistics` → `proj:zulu-logistics`, 제목 앞 표시 `[RELAY]` → `[ZULU]`
+    - jongwow-jira의 라벨 매핑
+  - 로컬 폴더 `~/workspace/relay-logistics`는 세션 밖에서 저자가 옮긴다(미완).

@@ -1031,7 +1031,7 @@ Critical/Major를 해결하기 전에는 발행 가능으로 판정하지 마라
 진행 상태의 Source of Truth는 Jira다. 이 문서에 사본 표를 두지 않는다 (드리프트 방지).
 
 ```text
-project = DEV AND labels = "proj:relay-logistics" ORDER BY created ASC
+project = DEV AND labels = "proj:zulu-logistics" ORDER BY created ASC
 ```
 
 - 시즌 = Epic (끝이 있음), 회차 = Story. 다음 시즌 티켓은 직전 시즌 gate 통과 시 생성한다.
