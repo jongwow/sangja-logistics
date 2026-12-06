@@ -1,4 +1,4 @@
-# System Context — Relay Logistics
+# System Context — Zulu Logistics
 
 > CH01 산출물 · 기준: [`constitution.md`](../plan/constitution.md) §3.1, §4.1, §4.3 · 작성 2026-11-30
 >
@@ -6,7 +6,7 @@
 
 ## 1. 외부 행위자
 
-| 행위자 | Relay와 주고받는 것 | 이 연재에서의 형태 |
+| 행위자 | Zulu와 주고받는 것 | 이 연재에서의 형태 |
 |---|---|---|
 | 고객사 (merchant) | 상품 위탁, ASN, 요금 정산 | mock 데이터 |
 | 판매 채널 (쇼핑몰) | 주문 생성·취소 | Commerce mock |
@@ -37,7 +37,7 @@ flowchart LR
   AN -. KPI 측정 .-> KPI[On-time · Cost/order · Productivity]
 ```
 
-- **실물과 기록은 다르다.** Simulator는 실물 상태를 갖는다. 운영 DB는 그 실물에 대한 Relay의 기록이다. 둘은 독립된 정본이다.
+- **실물과 기록은 다르다.** Simulator는 실물 상태를 갖는다. 운영 DB는 그 실물에 대한 Zulu의 기록이다. 둘은 독립된 정본이다.
 - **결정은 command로만 돌아온다.** Decision Engine은 운영 DB를 직접 고치지 않는다.
 - **분석 경로가 멈춰도 운영은 계속된다.** 입력이 오래되면 자동화 정책은 baseline으로 되돌아간다.
 

@@ -2,7 +2,7 @@
 
 - 날짜: 2026-12-06
 - 도구: im-not-ai `humanize-korean` 2.4.8, `/humanize-scan` (6신호 정찰)
-- 대상: 블로그 원고 `content/series/relay-logistics/01-data-engineer-starts-a-logistics-company.md`의 본문 산문. 코드 블록, 표, 참고 자료는 빼고 넣었다. 원고 전체가 AI 초안이라 전부 윤문 대상이다.
+- 대상: 블로그 원고 `content/series/zulu-logistics/01-data-engineer-starts-a-logistics-company.md`의 본문 산문. 코드 블록, 표, 참고 자료는 빼고 넣었다. 원고 전체가 AI 초안이라 전부 윤문 대상이다.
 - 원본: `before.md` (커밋하지 않는다, 원고 git 이력의 윤문 직전 커밋이 원본이다)
 
 ## 진단

@@ -13,11 +13,11 @@ drivers:
   parcels_per_order: 1
   return_rate: 0.05                 # returns / shipped orders
   return_fault_share: 0.10          # share of returns caused by logistics fault (mis-ship, damage)
-  reship_share_of_fault_returns: 1.0 # fault returns re-shipped at Relay cost (correct item resent)
+  reship_share_of_fault_returns: 1.0 # fault returns re-shipped at Zulu cost (correct item resent)
   days_of_cover: 21                 # average on-hand inventory, days of outbound units
   unit_volume_cbm: 0.002            # small ambient item, ~20x10x10 cm
 
-# Relay -> merchant (revenue)
+# Zulu -> merchant (revenue)
 fees:
   inbound_per_unit: 60
   storage_per_cbm_month: 30000
@@ -28,7 +28,7 @@ fees:
   return_per_return: 2500           # processing fee, non-fault returns only
   return_shipping_per_parcel: 2600  # return freight re-billed, non-fault returns only
 
-# Relay spend (variable)
+# Zulu spend (variable)
 variable_costs:
   labor_per_hour: 15000             # loaded: 2026 minimum wage 10,320 x ~1.45 (weekly holiday pay, insurance, severance)
   # Labor model: hybrid (fixed core staff + day-labor shift blocks). CH01 approximates it with a utilization
@@ -42,7 +42,7 @@ variable_costs:
   carrier_cost_per_parcel: 2200
   return_carrier_cost_per_parcel: 2200  # every return; re-billed only for non-fault returns
 
-# Relay spend (fixed, monthly)
+# Zulu spend (fixed, monthly)
 fixed_costs_monthly:
   site_rent_and_maintenance: 19000000   # 500 pyeong x 38,000 (rent ~33-36k + maintenance)
   indirect_staff: 13500000              # 3 people (center lead, inventory control, CS) x 4.5M loaded

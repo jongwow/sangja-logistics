@@ -1,11 +1,11 @@
-# Relay Logistics
+# Zulu Logistics
 
 > **Engineering a Logistics Company** — 데이터 엔지니어가 물류회사를 만든다면.
 > From a single order to an intelligent logistics network.
 
-가상의 3PL 물류회사 Relay Logistics의 주문·재고·창고 작업·출고·반품 시스템을 만들고, 그 데이터로 피킹·인력·재고·물류 네트워크를 최적화하는 과정을 설계·코드·실험으로 기록하는 연재 프로젝트입니다.
+가상의 3PL 물류회사 Zulu Logistics의 주문·재고·창고 작업·출고·반품 시스템을 만들고, 그 데이터로 피킹·인력·재고·물류 네트워크를 최적화하는 과정을 설계·코드·실험으로 기록하는 연재 프로젝트입니다.
 
-- 연재: [jongwow.kr/series/relay-logistics](https://jongwow.kr/series/relay-logistics) (준비 중)
+- 연재: [jongwow.kr/series/zulu-logistics](https://jongwow.kr/series/zulu-logistics) (준비 중)
 - 계획: [`docs/plan/constitution.md`](docs/plan/constitution.md) · 회차 명세: [`docs/plan/chapters/`](docs/plan/chapters/)
 
 ## 현재 상태
